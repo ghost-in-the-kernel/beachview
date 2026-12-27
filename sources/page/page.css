@@ -1,0 +1,46 @@
+:root{--ink:#fff6ef;--soft:#f3dfe2;--sun:#ffd08a;--night:#1d0f2b;--edge:clamp(1.15rem,4.4vw,4.4rem);--sans:"Avenir Next","Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1.0625rem/1.55 var(--sans);overflow-x:clip}
+.view,.view>*,.view img{position:fixed;inset:0;width:100%;height:100vh;height:100lvh}
+.view img{object-fit:cover}.view picture,.shade{pointer-events:none}.view picture{display:none}
+.view canvas{opacity:0;transition:opacity .9s;outline-offset:-6px}.alive .view canvas{opacity:1;cursor:grab;touch-action:pan-y}.drags .view canvas{cursor:grabbing}.drags{user-select:none;-webkit-user-select:none}
+/* dusk lies a little thicker where the words stand; it goes with the page, not with the view */
+.shade{background:linear-gradient(90deg,rgba(82,38,88,.96),rgba(82,38,88,.93) 22%,rgba(82,38,88,.62) 33%,rgba(82,38,88,.2) 43%,rgba(82,38,88,0) 51%),linear-gradient(rgba(82,38,88,.88),rgba(82,38,88,.72) 8%,rgba(82,38,88,0) 19%);mix-blend-mode:multiply}
+/* About us: the sun stays free, the words stand on the sand below it */
+@media (min-aspect-ratio:4/5) and (min-height:561px){
+.js[data-page=about] .shade{background:linear-gradient(rgba(82,38,88,.88),rgba(82,38,88,.72) 8%,rgba(82,38,88,0) 19%),radial-gradient(ellipse 56% 64% at 6% 88%,rgb(82,38,88),rgba(82,38,88,.94) 50%,rgba(82,38,88,.5) 76%,rgba(82,38,88,0))}
+.js[data-page=about] #about{justify-content:flex-end;padding-bottom:clamp(2.2rem,7vh,6rem);width:clamp(22rem,33vw,32rem)}.js[data-page=about] #about h1{font-size:clamp(1.9rem,2.7vw,2.9rem);text-wrap:nowrap}.js[data-page=about] #about p{max-width:52ch}.js[data-page=about] #about dl div{margin-bottom:.5rem}
+}
+.skip{position:absolute;left:-999px;top:0;z-index:9;background:var(--sun);color:#2a1020;padding:.7rem 1rem}.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:3px}
+header{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 2rem;padding:1.35rem var(--edge)}
+header p{margin:0}.mark b{font-weight:600;font-size:1.4rem;letter-spacing:.01em}.mark span{color:var(--sun);margin-left:.45rem;font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem}
+nav a{position:relative;color:var(--ink);text-decoration:none;padding:.4rem 0;text-shadow:0 0 10px rgba(38,10,44,.95),0 0 3px rgba(38,10,44,.9)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:.12rem;height:2px;border-radius:2px;background:var(--sun);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+nav a:hover::after,nav a[aria-current]::after{transform:none}
+main{position:relative;z-index:2;padding:0 var(--edge);pointer-events:none}
+main section{display:none;min-height:100vh;flex-direction:column;justify-content:center;width:clamp(20rem,28.5vw,27.5rem);max-width:100%;padding:5.2rem 0 4.6rem;outline:0}
+main section:focus,main section:focus-visible{outline:0}main section>*{pointer-events:auto}
+h1{font:300 clamp(2.1rem,3.4vw,3.5rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 1.1rem;text-wrap:balance}
+p{margin:0 0 .9rem;color:var(--soft);max-width:40ch;text-wrap:pretty}.lead{font-size:1.22rem;line-height:1.48;color:var(--ink)}
+dl,ol{margin:.3rem 0 0;max-width:40ch}dl div{margin:0 0 .85rem}dt{font-weight:600}dt a{color:var(--ink);text-decoration-color:var(--sun);text-underline-offset:.22em}dd{margin:0;color:var(--soft)}
+ol{padding-left:1.35rem;color:var(--soft)}li{margin:0 0 .5rem;line-height:1.42}li b,p b{color:var(--ink);font-weight:600}li i{font-style:normal;font-size:.86rem;color:var(--sun);margin-left:.35rem}li::marker{color:var(--sun)}
+.tools{position:fixed;z-index:4;right:var(--edge);bottom:1.2rem;display:flex;gap:.6rem}.turn{display:none;gap:.4rem}.alive .turn{display:flex}
+button{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;min-width:2.75rem;justify-content:center;font:inherit;font-size:.95rem;line-height:1;color:var(--ink);background:rgba(38,12,46,.82);border:1px solid rgba(255,214,190,.4);border-radius:6px;padding:.5rem .85rem;cursor:pointer}
+button[hidden]{display:none}button:hover:enabled{border-color:var(--sun);background:rgba(66,20,66,.9)}button:disabled{visibility:hidden}
+svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+/* one page at a time; without JavaScript the address chooses it */
+.js[data-page=home] #home,.js[data-page=about] #about,.js[data-page=projects] #projects,.js[data-page=roadmap] #roadmap,.js[data-page=get] #get{display:flex}
+.js[data-page=home] .p-home,.js[data-page=about] .p-about,.js[data-page=projects] .p-projects,.js[data-page=roadmap] .p-roadmap,.js[data-page=get] .p-get{display:block}
+html:not(.js) #home,html:not(.js) .p-home{display:flex}html:not(.js) main section:target{display:flex}html:not(.js) main:has(section:target:not(#home)) #home,html:not(.js):has(main section:target:not(#home)) .p-home{display:none}html:not(.js):has(#about:target) .p-about,html:not(.js):has(#projects:target) .p-projects,html:not(.js):has(#roadmap:target) .p-roadmap,html:not(.js):has(#get:target) .p-get{display:block}
+@media (max-height:760px) and (min-width:761px){h1{font-size:2.3rem;margin-bottom:.8rem}body{font-size:1rem}.lead{font-size:1.12rem}#roadmap{padding:4.4rem 0 3.6rem}li{margin-bottom:.38rem}}
+@media (max-width:760px){header{flex-direction:column;padding:.9rem var(--edge)}nav{gap:0 1.05rem;font-size:.98rem}.tools{bottom:0;left:0;right:0;padding:1.6rem var(--edge) .8rem;justify-content:space-between;background:linear-gradient(rgba(34,9,40,0),rgba(34,9,40,.92) 45%);pointer-events:none}.tools button{pointer-events:auto}#move span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-aspect-ratio:4/5){
+.shade{background:linear-gradient(rgba(82,38,88,.9),rgba(82,38,88,.75) 13%,rgba(82,38,88,0) 21%),linear-gradient(rgba(38,10,44,0) 42%,rgba(38,10,44,.62) 54%,rgba(34,9,40,.84))}
+main section{width:100%;max-width:34rem;justify-content:flex-start;padding:53vh 0 6.5rem}h1{font-size:clamp(1.9rem,8.4vw,3rem);margin-bottom:.7rem}.lead{font-size:1.12rem}}
+@media (max-height:560px){main section{justify-content:flex-start;padding-top:6rem}.shade{background:rgba(38,10,44,.55)}}
+/* ?bare: the scene alone, to lie behind another page */
+.bare header,.bare main,.bare .shade,.bare .skip,.bare .tools{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (forced-colors:active){button,nav a[aria-current]{border:1px solid}}

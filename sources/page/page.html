@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d0f2b">
+<title>Harbor Chain (HRBR)</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="skip" href="#home">Skip to the page</a>
+<div class="view">
+{{STILLS}}
+<canvas id="scene" tabindex="0" role="img" aria-label="A beach at sunset. The arrow keys turn the view."></canvas>
+<div class="shade"></div>
+</div>
+<header>
+<p class="mark"><b>Harbor</b> <span>HRBR</span></p>
+<nav aria-label="Pages">
+<a href="#home" aria-current="page">Home</a>
+<a href="#about">About us</a>
+<a href="#projects">Projects</a>
+<a href="#roadmap">Roadmap</a>
+<a href="#get">Get HRBR</a>
+</nav>
+</header>
+<main>
+<section id="home" tabindex="-1">
+<h1>Harbor Chain</h1>
+<p class="lead">Harbor Chain keeps the books of a small harbour: moorings, repairs and the club’s evenings.</p>
+<p>It is a small chain with a small job. What it can do today, and what it cannot do yet, stands on these pages.</p>
+</section>
+<section id="about" tabindex="-1">
+<h1>Three people and a harbour</h1>
+<p>We are three people. We write here what we build, and what does not work yet. If you would like to look over our shoulder, you are welcome.</p>
+<dl>
+<div><dt>The harbour office</dt><dd>Splices ropes and answers the phone.</dd></div>
+<div><dt>The bookkeeper</dt><dd>Keeps the accounts, and the kettle.</dd></div>
+<div><dt>The workshop</dt><dd>Writes the code.</dd></div>
+</dl>
+</section>
+<section id="projects" tabindex="-1">
+<h1>Lamps on the pier</h1>
+<dl>
+<div><dt><a href="https://tides.example.com/" rel="noopener noreferrer">Tide Table</a></dt><dd>The tides of the harbour, written on the chain each morning.</dd></div>
+<div><dt><a href="https://boats.example.com/" rel="noopener noreferrer">Boat Log</a></dt><dd>A logbook for repairs that two people sign.</dd></div>
+</dl>
+</section>
+<section id="roadmap" tabindex="-1">
+<h1>Along the tide line</h1>
+<p>Five posts along one shore. All are planned; none has a date, and none is a promise.</p>
+<ol>
+<li><b>The chain</b> <i>planned</i><br>On a real network.</li>
+<li><b>An open door</b> <i>planned</i><br>A public connection and an explorer.</li>
+<li><b>In the register</b> <i>planned</i><br>Where wallets look chains up.</li>
+<li><b>Tide Table and Boat Log</b> <i>planned</i><br>In daily use.</li>
+<li><b>A pool for HRBR</b> <i>planned</i><br>Where whoever needs the coin in the harbour can swap for it.</li>
+</ol>
+</section>
+<section id="get" tabindex="-1">
+<h1>How to get the coin</h1>
+<p class="lead">This is a test network with play money. There is nothing to buy today.</p>
+<p>HRBR is made for the harbour: to pay for a mooring, a repair or a club evening.</p>
+<p><b>Later.</b> It can be swapped in a pool once there is one.</p>
+</section>
+</main>
+<div class="tools">
+<div class="turn" role="group" aria-label="Look around">
+<button id="back" type="button" disabled>Face the page</button>
+<button id="left" type="button" aria-label="Turn left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+<button id="right" type="button" aria-label="Turn right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+</div>
+<button id="move" type="button" hidden aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><span>Hold still</span></button>
+</div>
+<!-- What the pictures show of the founder's words: how many projects (lamps that burn, at most 7) and the state of each step (done, working, planned; at most 5) -->
+<script type="application/json" id="words">{"projects":2,"steps":["planned","planned","planned","planned","planned"]}</script>
+<script type="application/json" id="places">{{PLACES}}</script>
+{{LAYERS}}
+<script>{{JS}}</script>
+</body>
+</html>
